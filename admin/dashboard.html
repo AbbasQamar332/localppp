@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | Portfolio Manager</title>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Portfolio Admin</h2>
+      <p>Manage your content</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="hero">
+        <span class="nav-icon">👤</span> Hero
+      </div>
+      <div class="nav-item" data-section="skills">
+        <span class="nav-icon">⚡</span> Skills
+      </div>
+      <div class="nav-item" data-section="projects">
+        <span class="nav-icon">📁</span> Projects
+      </div>
+      <div class="nav-item" data-section="timeline">
+        <span class="nav-icon">📅</span> Timeline
+      </div>
+      <div class="nav-item" data-section="hobbies">
+        <span class="nav-icon">🎯</span> Hobbies
+      </div>
+      <div class="nav-item" data-section="socials">
+        <span class="nav-icon">🔗</span> Social Links
+      </div>
+      <div class="nav-item" data-section="music">
+        <span class="nav-icon">🎵</span> Music
+      </div>
+      <div class="nav-item" data-section="settings">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" id="logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-header">
+      <h1 id="page-title">Hero Editor</h1>
+      <p id="page-desc">Edit your profile information</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="section-content active" id="section-hero">
+      <div class="section-card">
+        <h3>Profile Information</h3>
+        <form id="hero-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="hero-name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Subtitle</label>
+              <input type="text" id="hero-subtitle" placeholder="Your subtitle" />
+            </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>GPA</label>
+              <input type="text" id="hero-gpa" placeholder="3.9 GPA" />
+            </div>
+            <div class="form-group">
+              <label>Photo</label>
+              <input type="file" id="hero-photo" accept="image/*" />
+            </div>
+          <div class="form-group">
+            <label>Typing Phrases (one per line)</label>
+            <textarea id="hero-phrases" rows="3" placeholder="I build digital experiences."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section-content" id="section-skills">
+      <div class="section-card">
+        <h3>Add New Skill</h3>
+        <form id="skill-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="skill-name" placeholder="e.g. TypeScript" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="skill-category">
+                <option value="tech">Tech</option>
+                <option value="language">Language</option>
+                <option value="tool">Tool</option>
+              </select>
+            </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Icon File</label>
+              <input type="file" id="skill-icon" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Display Order</label>
+              <input type="number" id="skill-order" placeholder="0" />
+            </div>
+          <button type="submit" class="btn-primary">Add Skill</button>
+        </form>
+      </div>
+      <div class="section-card">
+        <h3>Current Skills</h3>
+        <table class="data-table" id="skills-table">
+          <thead>
+            <tr><th>Icon</th><th>Name</th><th>Category</th><th>Order</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section-content" id="section-projects">
+      <div class="section-card">
+        <h3>Add New Project</h3>
+        <form id="project-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="project-title" placeholder="Project name" required />
+            </div>
+            <div class="form-group">
+              <label>Display Order</label>
+              <input type="number" id="project-order" placeholder="0" />
+            </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="project-desc" rows="3" placeholder="Project description"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Image</label>
+              <input type="file" id="project-image" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Live URL</label>
+              <input type="url" id="project-live" placeholder="https://..." />
+            </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>GitHub URL</label>
+              <input type="url" id="project-github" placeholder="https://github.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Active</label>
+              <select id="project-active">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+          <button type="submit" class="btn-primary">Add Project</button>
+        </form>
+      </div>
+      <div class="section-card">
+        <h3>Current Projects</h3>
+        <table class="data-table" id="projects-table">
+          <thead>
+            <tr><th>Image</th><th>Title</th><th>Live URL</th><th>Active</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section-content" id="section-timeline">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="items">Timeline Items</button>
+        <button class="tab-btn" data-tab="impacts">Impact Snapshots</button>
+      </div>
+      <div class="tab-content active" id="tab-items">
+        <div class="section-card">
+          <h3>Add Timeline Item</h3>
+          <form id="timeline-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Project</label>
+                <select id="timeline-project" required></select>
+              </div>
+              <div class="form-group">
+                <label>Display Order</label>
+                <input type="number" id="timeline-order" placeholder="0" />
+              </div>
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="timeline-title" placeholder="e.g. MVP Launch" required />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="timeline-desc" rows="3" placeholder="What happened..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Add Item</button>
+          </form>
+        </div>
+        <div class="section-card">
+          <h3>Current Timeline Items</h3>
+          <table class="data-table" id="timeline-table">
+            <thead>
+              <tr><th>Project</th><th>Title</th><th>Order</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      <div class="tab-content" id="tab-impacts">
+        <div class="section-card">
+          <h3>Edit Impact Snapshot</h3>
+          <form id="impact-form">
+            <div class="form-group">
+              <label>Project</label>
+              <select id="impact-project" required></select>
+            </div>
+            <div class="form-group">
+              <label>Impact Title</label>
+              <input type="text" id="impact-title-input" placeholder="e.g. Archive Impact Snapshot" />
+            </div>
+            <div class="form-group">
+              <label>Summary</label>
+              <textarea id="impact-summary-input" rows="2" placeholder="Short summary..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Metrics (comma-separated)</label>
+              <input type="text" id="impact-metrics" placeholder="Fast search, Community, Mobile friendly" />
+            </div>
+            <div class="form-group">
+              <label>Next Steps (comma-separated)</label>
+              <input type="text" id="impact-next" placeholder="Feature 1, Feature 2, Feature 3" />
+            </div>
+            <button type="submit" class="btn-primary">Save Impact</button>
+          </form>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="section-content" id="section-hobbies">
+      <div class="section-card">
+        <h3>Add New Hobby</h3>
+        <form id="hobby-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="hobby-title" placeholder="e.g. Drawing" required />
+            </div>
+            <div class="form-group">
+              <label>Display Order</label>
+              <input type="number" id="hobby-order" placeholder="0" />
+            </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="hobby-desc" rows="2" placeholder="Short description..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image</label>
+            <input type="file" id="hobby-image" accept="image/*" />
+          </div>
+          <button type="submit" class="btn-primary">Add Hobby</button>
+        </form>
+      </div>
+      <div class="section-card">
+        <h3>Current Hobbies</h3>
+        <table class="data-table" id="hobbies-table">
+          <thead>
+            <tr><th>Image</th><th>Title</th><th>Order</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Socials Section -->
+    <section class="section-content" id="section-socials">
+      <div class="section-card">
+        <h3>Add Social Link</h3>
+        <form id="social-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Platform</label>
+              <input type="text" id="social-platform" placeholder="e.g. LinkedIn" required />
+            </div>
+            <div class="form-group">
+              <label>URL</label>
+              <input type="url" id="social-url" placeholder="https://..." required />
+            </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Display Order</label>
+              <input type="number" id="social-order" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>Active</label>
+              <select id="social-active">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+          <button type="submit" class="btn-primary">Add Link</button>
+        </form>
+      </div>
+      <div class="section-card">
+        <h3>Current Social Links</h3>
+        <table class="data-table" id="socials-table">
+          <thead>
+            <tr><th>Platform</th><th>URL</th><th>Active</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Music Section -->
+    <section class="section-content" id="section-music">
+      <div class="section-card">
+        <h3>Current Track</h3>
+        <form id="music-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Artist</label>
+              <input type="text" id="music-artist" placeholder="Beethoven" />
+            </div>
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="music-title" placeholder="Für Elise" />
+            </div>
+          <div class="form-group">
+            <label>Audio File</label>
+            <input type="file" id="music-audio" accept="audio/*" />
+          </div>
+          <button type="submit" class="btn-primary">Update Track</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="section-content" id="section-settings">
+      <div class="section-card">
+        <h3>Site Settings</h3>
+        <form id="settings-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Theme Color</label>
+              <input type="color" id="settings-theme" value="#7317cf" />
+            </div>
+            <div class="form-group">
+              <label>Spotify Color</label>
+              <input type="color" id="settings-spotify" value="#1db954" />
+            </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Resume File</label>
+              <input type="file" id="settings-resume" accept=".pdf" />
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:12px;padding-top:28px;">
+              <label class="toggle-switch">
+                <input type="checkbox" id="settings-recruiter" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span>Recruiter Mode</span>
+            </div>
+          <button type="submit" class="btn-primary">Save Settings</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
